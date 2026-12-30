@@ -1,0 +1,49 @@
+{
+  "spec_version": "wwaw-mvp-1.0",
+  "name": "Harbor Shelter & Warmth Hub",
+  "description": "Peer shelter & backup power hub managing cots, thermal blankets, and portable LiFePO4 battery stations.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "front_agent": {
+    "id": "shelter-front",
+    "name": "Harbor Shelter Coordinator",
+    "role": "front_agent",
+    "description": "Tracks accessible shelter beds, warming cots, and backup power stations across zones.",
+    "capabilities": ["bed-availability", "accessibility-check", "power-station-loan"],
+    "tools": [
+      {
+        "name": "check_shelter_capacity",
+        "description": "Check open accessible beds and thermal kits at Harbor Shelter.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "peopleCount": { "type": "number", "minimum": 1 },
+            "wheelchairAccessible": { "type": "boolean" }
+          },
+          "required": ["peopleCount"]
+        }
+      }
+    ]
+  },
+  "networks": [
+    {
+      "id": "shelter-intake-mesh",
+      "name": "Shelter & Warmth Network",
+      "entry_agent": "shelter-front",
+      "agents": [
+        {
+          "id": "shelter-front",
+          "name": "Harbor Shelter Coordinator",
+          "role": "front_agent",
+          "description": "Entry agent for shelter & power queries."
+        },
+        {
+          "id": "accessibility-router",
+          "name": "Accessibility & Transport Router",
+          "role": "specialist",
+          "description": "Matches wheelchair-accessible vans and ground-floor cots."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "spec_version": "wwaw-mvp-1.0",
+  "name": "Northside Community Pantry",
+  "description": "Peer mutual-aid food hub exposing shelf-stable meals, infant formula, and potable water inventory via WWAW.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "front_agent": {
+    "id": "pantry-front",
+    "name": "Northside Pantry Agent",
+    "role": "front_agent",
+    "description": "Handles cross-origin food & nutrition stock queries and emergency meal pack holds.",
+    "capabilities": ["inventory-lookup", "nutrition-matching", "pallet-hold"],
+    "tools": [
+      {
+        "name": "check_pantry_stock",
+        "description": "Check real-time availability of family meal boxes, baby formula, and water.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "itemType": { "type": "string" },
+            "unitsNeeded": { "type": "number", "minimum": 1 }
+          },
+          "required": ["itemType"]
+        }
+      }
+    ]
+  },
+  "networks": [
+    {
+      "id": "pantry-fulfillment",
+      "name": "Pantry Fulfillment Network",
+      "entry_agent": "pantry-front",
+      "agents": [
+        {
+          "id": "pantry-front",
+          "name": "Pantry Coordinator",
+          "role": "front_agent",
+          "description": "Receives peer logistics requests."
+        },
+        {
+          "id": "cold-storage-checker",
+          "name": "Cold Storage & Formula Verifier",
+          "role": "specialist",
+          "description": "Verifies dietary and infant-safe stock."
+        }
+      ]
+    }
+  ]
+}

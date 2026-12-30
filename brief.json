@@ -1,0 +1,112 @@
+{
+  "slug": "open-agentic-web-challenge",
+  "shortlist_slug": "open-agentic-web-challenge-2026",
+  "name": "Open Agentic Web Challenge",
+  "platform": "Devpost",
+  "url": "https://cognizant-agenticweb.devpost.com/",
+  "organizers": [
+    "Cognizant",
+    "Cognizant AI Lab",
+    "MIT Media Lab (Project NANDA)",
+    "Mozilla (Otari)",
+    "AWS"
+  ],
+  "registration": {
+    "email": "akashgamerz6575@gmail.com",
+    "team_name": "Goat",
+    "mode": "solo"
+  },
+  "tracks": [
+    "Machine Learning / AI",
+    "Web",
+    "Social Good"
+  ],
+  "prize_pool": {
+    "total_value": "$13,000+",
+    "cash_total": "$10,000 USD",
+    "breakdown": [
+      { "place": "1st", "cash": "$5,000 USD", "credits": "$1,500 Mozilla Otari credits", "extras": ["Swag", "Social Promotion"] },
+      { "place": "2nd", "cash": "$3,000 USD", "credits": "$750 Mozilla Otari credits", "extras": ["Swag", "Social Promotion"] },
+      { "place": "3rd", "cash": "$2,000 USD", "credits": "$500 Mozilla Otari credits", "extras": ["Swag", "Social Promotion"] },
+      { "place": "Employee Prize", "cash": "$0", "credits": "$250 Mozilla Otari credits", "extras": ["Swag", "Social Promotion"] }
+    ]
+  },
+  "timeline": {
+    "submission_deadline": "2027-01-11T08:00:00-08:00",
+    "judging_start": "2027-01-11",
+    "judging_end": "2027-01-18",
+    "winners_announced": "2027-01-19",
+    "recommended_build_hours": 5
+  },
+  "judging_criteria": {
+    "stage_1_gate": {
+      "type": "pass_fail",
+      "requirements": [
+        "Publicly accessible, working open agentic website",
+        "Open-source repository",
+        "Conforms to Worldwide Agentic Web MVP Specification (public agent-manifest.json, browser runtime, user/agent UI, BYOK/model config)"
+      ]
+    },
+    "stage_2_scoring": [
+      { "name": "Technological Implementation", "weight": 0.25 },
+      { "name": "Design", "weight": 0.25 },
+      { "name": "Potential Impact", "weight": 0.25 },
+      { "name": "Quality of the Idea", "weight": 0.25 }
+    ]
+  },
+  "rules": {
+    "min_team_size": 1,
+    "max_team_size": null,
+    "solo_allowed": true,
+    "open_source_required": true,
+    "recommended_license": "Apache-2.0",
+    "original_work_required": true,
+    "human_written_description_required": true,
+    "deliverables": [
+      "Live public HTTPS URL of the open agentic website",
+      "Public open-source GitHub repository",
+      "Screenshots of the website",
+      "Public YouTube demo video (< 2 minutes)",
+      "Devpost project description"
+    ]
+  },
+  "resources": {
+    "official_repo": "https://github.com/cognizant-ai-labs/agentic-web",
+    "spec_path": "docs/worldwide_agentic_web_mvp_spec.md",
+    "technologies": [
+      "Worldwide Agentic Web (WWAW) MVP Spec (agent-manifest.json, networks, front_agent)",
+      "Browser-native JS/ESM Runtime",
+      "WebMCP (navigator.modelContext.registerTool)",
+      "Model Context Protocol (MCP)",
+      "Mozilla Otari LLM Router (BYOK)",
+      "MIT Project NANDA / WebAgentica patterns"
+    ]
+  },
+  "deployment": {
+    "recommended_targets": ["Vercel", "Netlify"],
+    "fallback_target": "GitHub Pages",
+    "https_required": true,
+    "cors_required": true,
+    "cors_headers": {
+      "Access-Control-Allow-Origin": "*",
+      "Content-Type": "application/json"
+    },
+    "server_secrets_required": false,
+    "health_checks": [
+      "GET / returns 200",
+      "GET /agent-manifest.json returns 200 with valid JSON and Access-Control-Allow-Origin: *"
+    ]
+  },
+  "recommended_concept": {
+    "name": "CivicGrid",
+    "tagline": "Decentralized Mutual-Aid & Crisis Resource Agentic Exchange with Built-In WWAW Spec Inspector",
+    "tracks_targeted": ["Machine Learning / AI", "Web", "Social Good"],
+    "core_features": [
+      "WWAW-compliant /agent-manifest.json with front_agent and multi-agent network (intake, triage, logistics, dispatch)",
+      "100% browser-native agent runtime with WebMCP registration (navigator.modelContext.registerTool) and graceful fallback",
+      "Dual-mode inference: Zero-key Deterministic Browser Engine for instant judge testing + full BYOK (Mozilla Otari, OpenAI, Anthropic, Ollama)",
+      "Cross-origin peer agent federation + built-in WWAW Spec Validator & Live Network Topology Inspector for any external agent-manifest.json URL",
+      "Real-time civic resource board (shelters, food banks, medical clinics, volunteers) updated by agent tool calls"
+    ]
+  }
+}

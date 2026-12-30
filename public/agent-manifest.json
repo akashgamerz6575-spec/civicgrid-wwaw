@@ -1,0 +1,159 @@
+{
+  "spec_version": "wwaw-mvp-1.0",
+  "name": "CivicGrid",
+  "tagline": "Decentralized Mutual-Aid & Crisis Resource Agentic Exchange",
+  "description": "Browser-native multi-agent mutual-aid coordinator that triages community requests, matches live neighborhood inventory, federates with peer hub manifests over CORS, and dispatches volunteers.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "homepage": "/",
+  "cors_enabled": true,
+  "front_agent": {
+    "id": "civicgrid-front",
+    "name": "CivicGrid Coordinator",
+    "role": "front_agent",
+    "description": "Primary entry-point agent that parses citizen/coordinator aid requests, orchestrates intake, triage, logistics, and dispatch agents, and federates with peer mutual-aid hubs.",
+    "capabilities": [
+      "natural-language-aid-intake",
+      "multi-agent-orchestration",
+      "cross-origin-peer-discovery",
+      "webmcp-tool-exposure"
+    ],
+    "tools": [
+      {
+        "name": "submit_aid_request",
+        "description": "Parse and route a community mutual-aid request through intake, triage, logistics, and dispatch.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "requestText": {
+              "type": "string",
+              "description": "Free-text description of the aid needed, location/zone, and people impacted."
+            },
+            "zone": {
+              "type": "string",
+              "enum": ["Zone A", "Zone B", "Zone C", "Zone D"],
+              "description": "Optional neighborhood zone override."
+            }
+          },
+          "required": ["requestText"]
+        }
+      },
+      {
+        "name": "search_mutual_aid_resources",
+        "description": "Search live mutual-aid inventory across local and federated neighborhood hubs.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": ["food", "medical", "shelter", "power", "transport", "all"]
+            },
+            "zone": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "reserve_resource_allocation",
+        "description": "Reserve units from a mutual-aid resource item and generate a dispatch ticket.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "resourceId": { "type": "string" },
+            "quantity": { "type": "number", "minimum": 1 },
+            "destinationZone": { "type": "string" }
+          },
+          "required": ["resourceId", "quantity", "destinationZone"]
+        }
+      },
+      {
+        "name": "query_peer_hub",
+        "description": "Fetch and validate a peer hub's WWAW agent-manifest.json over HTTPS + CORS.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "manifestUrl": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": ["manifestUrl"]
+        }
+      }
+    ]
+  },
+  "networks": [
+    {
+      "id": "mutual-aid-dispatch",
+      "name": "CivicGrid Mutual-Aid Dispatch Network",
+      "description": "Four-stage cooperative multi-agent pipeline for crisis triage, inventory matching, and volunteer dispatch.",
+      "entry_agent": "civicgrid-front",
+      "agents": [
+        {
+          "id": "intake_agent",
+          "name": "Intake & Constraint Parser",
+          "role": "specialist",
+          "description": "Extracts structured category, headcount, zone, accessibility needs, and urgency signals from unstructured requests."
+        },
+        {
+          "id": "triage_agent",
+          "name": "Severity & Priority Triage",
+          "role": "specialist",
+          "description": "Computes P1-P4 priority tier, severity score (0-100), and cold-chain/medical/accessibility flags."
+        },
+        {
+          "id": "logistics_agent",
+          "name": "Inventory & Peer Hub Matcher",
+          "role": "specialist",
+          "description": "Matches resource requirements against local stock and queries federated peer manifests when local stock is low."
+        },
+        {
+          "id": "dispatch_agent",
+          "name": "Volunteer & Courier Dispatcher",
+          "role": "executor",
+          "description": "Commits inventory reservations, assigns an available courier/vehicle, and issues an auditable dispatch ticket."
+        }
+      ],
+      "edges": [
+        { "from": "civicgrid-front", "to": "intake_agent", "condition": "always" },
+        { "from": "intake_agent", "to": "triage_agent", "condition": "structured_request_ready" },
+        { "from": "triage_agent", "to": "logistics_agent", "condition": "priority_assigned" },
+        { "from": "logistics_agent", "to": "dispatch_agent", "condition": "stock_matched" }
+      ]
+    }
+  ],
+  "peer_manifests": [
+    {
+      "id": "northside-food-pantry",
+      "name": "Northside Community Pantry",
+      "manifest_url": "/agents/food-pantry.json"
+    },
+    {
+      "id": "mercy-mobile-triage",
+      "name": "Mercy Mobile Medical Triage",
+      "manifest_url": "/agents/medical-triage.json"
+    },
+    {
+      "id": "harbor-shelter-warmth",
+      "name": "Harbor Shelter & Warmth Hub",
+      "manifest_url": "/agents/shelter-warmth.json"
+    }
+  ],
+  "webmcp": {
+    "enabled": true,
+    "api": "navigator.modelContext.registerTool",
+    "fallback": "browser-runtime-tool-registry"
+  },
+  "byok": {
+    "client_side_only": true,
+    "storage": "localStorage",
+    "supported_providers": [
+      "deterministic",
+      "otari",
+      "openai",
+      "anthropic",
+      "ollama"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "spec_version": "wwaw-mvp-1.0",
+  "name": "Mercy Mobile Medical Triage",
+  "description": "Federated medical mutual-aid hub providing cold-chain insulin packs, trauma kits, and mobile nurse dispatch.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "front_agent": {
+    "id": "medical-front",
+    "name": "Mercy Triage Coordinator",
+    "role": "front_agent",
+    "description": "Coordinates urgent medical supply verification and cold-chain courier handoffs.",
+    "capabilities": ["cold-chain-verification", "medical-triage", "clinic-routing"],
+    "tools": [
+      {
+        "name": "verify_cold_chain_kit",
+        "description": "Verify temperature-controlled insulin and emergency medical kits ready for dispatch.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kitType": { "type": "string" },
+            "zone": { "type": "string" }
+          },
+          "required": ["kitType"]
+        }
+      }
+    ]
+  },
+  "networks": [
+    {
+      "id": "medical-rapid-response",
+      "name": "Medical Rapid Response Network",
+      "entry_agent": "medical-front",
+      "agents": [
+        {
+          "id": "medical-front",
+          "name": "Mercy Triage Coordinator",
+          "role": "front_agent",
+          "description": "Entry agent for medical peer queries."
+        },
+        {
+          "id": "cold-chain-guard",
+          "name": "Cold-Chain Compliance Agent",
+          "role": "specialist",
+          "description": "Ensures insulated transport and battery-pack availability."
+        }
+      ]
+    }
+  ]
+}
