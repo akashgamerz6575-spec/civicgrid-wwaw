@@ -2,3 +2,9 @@ node_modules/
 dist/
 .env
 .vercel/
+
+test-results/
+playwright-report/
+demo/_raw_video/
+demo/*.wav
+demo/*.mp4
