@@ -27,7 +27,7 @@ flowchart LR
 1. **Intake and constraint parsing.** Parses free-text or preloaded crisis requests into required category, unit count, target zone, and handling constraints (`cold_chain`, `sterile`, `mobility_access`, `backup_power`). See `src/domain/dispatchEngine.ts`.
 2. **Severity triage and coordinator gate.** Scores urgency (`P1`–`P4`) from request signals and holds `P1` critical dispatches in `needs_review` until the dispatcher clicks Confirm Dispatch or Release Stock. See `src/state/dispatchReducer.ts`.
 3. **Cross-hub inventory reservation.** Matches stock across `CivicGrid Central` and three federated peer manifests (`public/agents/*.json`), splitting across hubs with distance penalties only when a single hub cannot cover the request. See `src/domain/dispatchEngine.ts`.
-4. **WWAW Spec Inspector and WebMCP.** Fetches any external `agent-manifest.json`, checks CORS headers and tool JSON schemas (`src/domain/wwawValidator.ts`), and registers all four tools on `navigator.modelContext` when available (`src/services/webmcpBridge.ts`).
+4. **WWAW Spec Inspector and WebMCP.** Fetches any external WWAW manifest JSON, checks CORS headers and tool JSON schemas (`src/domain/wwawValidator.ts`), and registers all four tools on `navigator.modelContext` when available (`src/services/webmcpBridge.ts`).
 
 ![WWAW Spec Inspector validating /agent-manifest.json with schema and CORS checks](demo/screenshots/wwaw-inspector.png)
 
